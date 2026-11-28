@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Imagine City: Beyond the Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="cssStarfield" aria-hidden="true"><span class="twinkle-star spark cream" style="--x:6%;--y:17%;--duration:2.80s;--delay:0.00s"></span><span class="twinkle-star dot lav" style="--x:13%;--y:58%;--duration:4.69s;--delay:-4.29s"></span><span class="twinkle-star spark lav" style="--x:20%;--y:33%;--duration:3.07s;--delay:-1.17s"></span><span class="twinkle-star dot cream" style="--x:27%;--y:79%;--duration:4.96s;--delay:-5.46s"></span><span class="twinkle-star dot cream" style="--x:34%;--y:12%;--duration:3.34s;--delay:-2.34s"></span><span class="twinkle-star spark lav" style="--x:41%;--y:88%;--duration:5.23s;--delay:-6.63s"></span><span class="twinkle-star spark cream" style="--x:49%;--y:8%;--duration:3.61s;--delay:-3.51s"></span><span class="twinkle-star dot lav" style="--x:57%;--y:72%;--duration:5.50s;--delay:-0.39s"></span><span class="twinkle-star dot cream" style="--x:65%;--y:18%;--duration:3.88s;--delay:-4.68s"></span><span class="twinkle-star spark cream" style="--x:73%;--y:84%;--duration:5.77s;--delay:-1.56s"></span><span class="twinkle-star spark lav" style="--x:80%;--y:31%;--duration:4.15s;--delay:-5.85s"></span><span class="twinkle-star spark cream" style="--x:91%;--y:14%;--duration:6.04s;--delay:-2.73s"></span><span class="twinkle-star dot lav" style="--x:95%;--y:67%;--duration:4.42s;--delay:-7.02s"></span><span class="twinkle-star spark lav" style="--x:10%;--y:89%;--duration:2.80s;--delay:-3.90s"></span><span class="twinkle-star dot cream" style="--x:88%;--y:92%;--duration:4.69s;--delay:-0.78s"></span><span class="twinkle-star dot cream" style="--x:5%;--y:43%;--duration:3.07s;--delay:-5.07s"></span><span class="twinkle-star dot cream" style="--x:96%;--y:46%;--duration:4.96s;--delay:-1.95s"></span><span class="twinkle-star dot lav" style="--x:30%;--y:52%;--duration:3.34s;--delay:-6.24s"></span><span class="twinkle-star dot lav" style="--x:72%;--y:7%;--duration:5.23s;--delay:-3.12s"></span></div>
+<div class="world-sky" aria-hidden="true">
+  <div class="world-art"></div>
+</div>
+<main class="game">
+  <button type="button" id="musicToggle" class="music-toggle" aria-label="ตั้งค่าเสียง" aria-expanded="false" aria-controls="audioPanel" hidden>♫</button>
+  <div id="audioPanel" class="audio-panel" hidden>
+    <label for="musicVolume">ระดับเสียงดนตรี <output id="musicVolumeValue" for="musicVolume">70%</output></label>
+    <input type="range" id="musicVolume" min="0" max="100" value="70" aria-describedby="musicVolumeValue">
+    <button type="button" id="muteAudio" aria-pressed="false">ปิดเสียงทั้งหมด</button>
+  </div>
+  <audio id="journeyMusic" src="audio/quiet-journey.mp3" preload="none" loop></audio>
+  <audio id="choiceSound" src="audio/choice.mp3" preload="auto"></audio>
+  <audio id="restorationChime" src="audio/restoration-chime.mp3" preload="auto"></audio>
+  <div class="journey-progress" aria-hidden="true"><span></span></div>
+  <div class="scene-transition" aria-hidden="true"><span>✦</span></div>
+  <!-- หน้า 1 : หน้าปก (คงโครงสร้างเดิม) -->
+  <section id="cover" class="screen">
+    <div class="cover-content">
+      <div class="story-top page-picker-row"><span data-page-picker></span></div>
+      <h1 class="cover-logo">
+        <img src="images/logo_transparent.png" alt="Imagine City: Beyond the Portal" width="1254" height="1254">
+      </h1>
+      <button id="startButton" class="main-button">เริ่มการเดินทาง ▶</button>
+    </div>
+  </section>
+  <!-- หน้า 2 : เกริ่นนำเรื่อง -->
+  <section id="story" class="screen hidden">
+    <div class="story-content">
+      <div class="story-top"><span>IMAGINE CITY</span><span data-page-picker></span></div>
+      <img src="images/story-portal.png" class="story-image" alt="ประตู Imagine City">
+      <h2>เมื่อสีสันเริ่มเลือนหาย...</h2>
+      <p>ครั้งหนึ่ง Imagine City<br>เคยเป็นเมืองที่เต็มไปด้วย<br>สีสันและเวทมนตร์</p>
+      <p>แต่วันหนึ่ง สีสันทั่วทั้งเมือง<br>กลับค่อย ๆ จางหายไปอย่างลึกลับ...</p>
+      <button id="nextButton" class="main-button">เดินทางต่อ →</button>
+      <button id="backButton" class="back-button">← ย้อนกลับ</button>
+    </div>
+  </section>
+  <!-- หน้า 3 : วิธีเล่น -->
+  <section id="howToPlay" class="screen hidden">
+    <div class="story-content">
+      <div class="story-top"><span>IMAGINE CITY</span><span data-page-picker></span></div>
+      <div class="instruction-icon">✦</div>
+      <h2>วิธีการเดินทาง</h2>
+      <p>ตลอดการผจญภัย<br>คุณจะได้พบกับสถานการณ์ต่าง ๆ</p>
+      <p>เลือกคำตอบที่ตรงกับตัวคุณที่สุด<br>ทุกการตัดสินใจจะช่วยคืนสีสันให้เมือง</p>
+      <p>เมื่อการเดินทางสิ้นสุดลง<br>ตัวตนที่แท้จริงของคุณจะถูกเปิดเผย</p>
+      <button id="playButton" class="main-button">พร้อมออกเดินทาง →</button>
+      <button id="backToStory" class="back-button">← ย้อนกลับ</button>
+    </div>
+  </section>
+  <!-- หน้า 4 -->
+  <section id="page4" class="screen hidden" data-page="4">
+    <div class="story-content"><div class="story-top"><span>IMAGINE CITY</span><span data-page-picker></span></div>
+      <div class="scene-symbol">✧</div><p class="chapter-tag">บทที่ 1</p><h2>เสียงเรียกจากเมือง</h2><p>ประตูเวทมนตร์เปิดออก คุณก้าวเข้าสู่เมืองที่สีสันเลือนหาย</p><div class="scene-art portal-art" aria-hidden="true"><div class="portal-layers">
+  <img class="portal-layer portal-base" src="images/portal-0.png" alt="">
+  <img class="portal-layer portal-next" src="images/portal-0.png" alt="">
+</div></div><button class="main-button" data-next>เดินทางต่อ →</button>
+      <button class="back-button" data-back>← ย้อนกลับ</button>
+    </div>
+  </section>
+  <!-- หน้า 5 -->
+  <section id="page5" class="screen hidden" data-page="5">
+    <div class="story-content">
+      <div class="story-top"><span>IMAGINE CITY</span><span data-page-picker></span></div>
+      <p class="chapter-tag">บทที่ 1 · ดวงไฟนำทาง</p><div class="scene-art chapter-art"><img src="images/scenes/square.png" alt="ดวงไฟนำทาง"></div><p>ดวงไฟลอยมาบอกว่าเหลือเวลาแค่คืนนี้ที่จะช่วยเมือง</p><h2>คุณจะทำอะไรเป็นอย่างแรก?</h2><div class="choices"><button type="button" class="choice-button" data-choice="0">ถามว่าต้องผ่านด่านยังไง</button>
+<button type="button" class="choice-button" data-choice="1">จัดป้ายซีดให้คนอ่านออก</button>
+<button type="button" class="choice-button" data-choice="2">ลองลงสีบนกำแพง</button>
+<button type="button" class="choice-button" data-choice="3">ลองทำให้สิ่งของที่นิ่งอยู่ขยับ</button>
+<button type="button" class="choice-button" data-choice="4">เรียกทุกคนมารวมกันที่จัตุรัส</button></div>
+      <button type="button" class="back-button" data-back>← ย้อนกลับ</button>
+    </div>
+  </section>
+  <!-- หน้า 6 -->
+  <section id="page6" class="screen hidden" data-page="6">
+    <div class="story-content">
+      <div class="story-top"><span>IMAGINE CITY</span><span data-page-picker></span></div>
+      <p class="chapter-tag">บทที่ 1 · ของติดตัว</p><div class="scene-art chapter-art"><img src="images/scenes/equipment.png" alt="ของติดตัว"></div><p>ดวงไฟบอกว่าพกของไปได้ชิ้นเดียว</p><h2>คุณจะเลือกอะไรติดตัว?</h2><div class="choices"><button type="button" class="choice-button" data-choice="0">ดาบสำหรับฝ่าด่าน</button>
+<button type="button" class="choice-button" data-choice="1">ชุดสีและอุปกรณ์จัดตัวอักษร</button>
+<button type="button" class="choice-button" data-choice="2">สมุดสเก็ตช์</button>
+<button type="button" class="choice-button" data-choice="3">กล้องที่ทำให้ภาพขยับได้</button>
+<button type="button" class="choice-button" data-choice="4">ขวดวิเศษสำหรับส่งเสียงถึงทุกคน</button></div>
+      <button type="button" class="back-button" data-back>← ย้อนกลับ</button>
+    </div>
+  </section>
+  <!-- หน้า 7 -->
+  <section id="page7" class="screen hidden" data-page="7">
+    <div class="story-content">
+      <div class="story-top"><span>IMAGINE CITY</span><span data-page-picker></span></div>
+      <p class="chapter-tag">บทที่ 1 · ทางแยกห้าสาย</p><div class="scene-art chapter-art"><img src="images/scenes/five-roads.png" alt="ทางแยกห้าสาย"></div><p>ปลายจัตุรัสมีถนนห้าสาย แต่ละสายมีสิ่งดึงดูดต่างกัน</p><h2>คุณจะเลือกเดินเข้าสายไหน?</h2><div class="choices"><button type="button" class="choice-button" data-choice="0">สายที่มีเสียงเกมกับแสงไฟ</button>
+<button type="button" class="choice-button" data-choice="1">สายที่เต็มไปด้วยป้ายร้านและโลโก้</button>
+<button type="button" class="choice-button" data-choice="2">สายที่ผนังเต็มไปด้วยภาพวาด</button>
+<button type="button" class="choice-button" data-choice="3">สายที่มีเสียงเครื่องฉายหนัง</button>
+<button type="button" class="choice-button" data-choice="4">สายที่มีเสียงเพลงและคนมารวมกัน</button></div>
+      <button type="button" class="back-button" data-back>← ย้อนกลับ</button>
+    </div>
+  </section>
+  <!-- หน้า 8 -->
+  <section id="page8" class="screen hidden" data-page="8">
+    <div class="story-content">
+      <div class="story-top"><span>IMAGINE CITY</span><span data-page-picker></span></div>
+      <p class="chapter-tag">บทที่ 1</p><h2>ประกายสีแรก</h2><p>แสงสีเล็ก ๆ เริ่มปรากฏบนเส้นทาง</p><div class="scene-art chapter-art"><img src="images/scenes/first-spark.png" alt="ประกายสีแรก"></div><button class="main-button" data-next>เดินทางต่อ →</button>
+      <button type="button" class="back-button" data-back>← ย้อนกลับ</button>
+    </div>
+  </section>
+  <!-- หน้า 9 -->
+  <section id="page9" class="screen hidden" data-page="9">
+    <div class="story-content">
+      <div class="story-top"><span>IMAGINE CITY</span><span data-page-picker></span></div>
+      <p class="chapter-tag">บทที่ 2</p><h2>ปัญหาของชาวเมือง</h2><p>เดินไปได้ไม่ไกล คุณก็พบคนในเมืองที่ต้องการความช่วยเหลือ</p><div class="scene-art chapter-art"><img src="images/scenes/chapter-2.png" alt="ปัญหาของชาวเมือง"></div><button class="main-button" data-next>เดินทางต่อ →</button>
+      <button type="button" class="back-button" data-back>← ย้อนกลับ</button>
+    </div>
+  </section>
+  <!-- หน้า 10 -->
+  <section id="page10" class="screen hidden" data-page="10">
+    <div class="story-content">
+      <div class="story-top"><span>IMAGINE CITY</span><span data-page-picker></span></div>
+      <p class="chapter-tag">บทที่ 2 · สะพานพัง</p><div class="scene-art chapter-art"><img src="images/scenes/bridge-detour.png" alt="ป้ายทางอ้อมริมสะพานพัง"></div><p>สะพานขาดไปครึ่งทาง อีกฝั่งยังมีคนรออยู่</p><h2>คุณจะช่วยให้ทุกคนข้ามไปยังไง?</h2><div class="choices"><button type="button" class="choice-button" data-choice="0">ไขกลไกให้สะพานกลับมาทำงาน</button>
+<button type="button" class="choice-button" data-choice="1">ทำป้ายเตือนและบอกทางอ้อม</button>
+<button type="button" class="choice-button" data-choice="2">วาดสะพานใหม่ให้เห็นว่าจะสร้างยังไง</button>
+<button type="button" class="choice-button" data-choice="3">ทำภาพจำลองสะพานประกอบตัวเอง</button>
+<button type="button" class="choice-button" data-choice="4">ชวนชาวเมืองมาช่วยกันซ่อม</button></div>
+      <button type="button" class="back-button" data-back>← ย้อนกลับ</button>
+    </div>
+  </section>
+  <!-- หน้า 11 -->
+  <section id="page11" class="screen hidden" data-page="11">
+    <div class="story-content">
+      <div class="story-top"><span>IMAGINE CITY</span><span data-page-picker></span></div>
+      <p class="chapter-tag">บทที่ 2 · ตัวการ์ตูนที่หายไป</p><div class="scene-art chapter-art"><img src="images/scenes/child.png" alt="ตัวการ์ตูนที่หายไป"></div><p>เด็กคนหนึ่งกำลังร้องไห้ เพราะตัวการ์ตูนโปรดหายไปจากเมือง</p><h2>คุณจะช่วยเด็กคนนี้ยังไง?</h2><div class="choices"><button type="button" class="choice-button" data-choice="0">ทำเกมเล็ก ๆ ให้เล่นกับตัวการ์ตูน</button>
+<button type="button" class="choice-button" data-choice="1">ทำสติกเกอร์ตัวการ์ตูนให้เก็บไว้</button>
+<button type="button" class="choice-button" data-choice="2">วาดตัวการ์ตูนให้ใหม่</button>
+<button type="button" class="choice-button" data-choice="3">ทำให้ตัวการ์ตูนขยับและพูดได้</button>
+<button type="button" class="choice-button" data-choice="4">ชวนเด็กคนอื่นมาล้อมวงฟังเรื่องตัวการ์ตูน</button></div>
+      <button type="button" class="back-button" data-back>← ย้อนกลับ</button>
+    </div>
+  </section>
+  <!-- หน้า 12 -->
+  <section id="page12" class="screen hidden" data-page="12">
+    <div class="story-content">
+      <div class="story-top"><span>IMAGINE CITY</span><span data-page-picker></span></div>
+      <p class="chapter-tag">บทที่ 2 · ร้านเก่าที่คนเริ่มลืม</p><div class="scene-art chapter-art"><img src="images/scenes/old-shop.png" alt="ร้านเก่าที่คนเริ่มลืม"></div><p>เจ้าของร้านเล่าว่าแทบไม่มีใครแวะมาที่ร้านแล้ว</p><h2>คุณจะช่วยให้คนกลับมาที่ร้านยังไง?</h2><div class="choices"><button type="button" class="choice-button" data-choice="0">ทำให้การเดินเข้าร้านเหมือนเล่นเกม</button>
+<button type="button" class="choice-button" data-choice="1">ทำโลโก้และป้ายหน้าร้านใหม่</button>
+<button type="button" class="choice-button" data-choice="2">วาดภาพให้ร้านมีเอกลักษณ์</button>
+<button type="button" class="choice-button" data-choice="3">ทำคลิปแนะนำร้านพร้อมเอฟเฟกต์</button>
+<button type="button" class="choice-button" data-choice="4">จัดกิจกรรมให้คนกลับมารวมตัวกัน</button></div>
+      <button type="button" class="back-button" data-back>← ย้อนกลับ</button>
+    </div>
+  </section>
+  <!-- หน้า 13 -->
+  <section id="page13" class="screen hidden" data-page="13">
+    <div class="story-content">
+      <div class="story-top"><span>IMAGINE CITY</span><span data-page-picker></span></div>
+      <p class="chapter-tag">บทที่ 3</p><h2>ย่านของเธอ</h2><p>ดวงไฟเห็นว่าคุณมีวิธีช่วยชาวเมืองในแบบของตัวเอง จึงชวนไปสำรวจย่านที่เข้ากับสิ่งที่คุณสนใจ</p><div class="scene-art chapter-art"><img src="images/scenes/chapter-3.png" alt="ย่านของเธอ"></div><button class="main-button" data-next>เดินทางต่อ →</button>
+      <button type="button" class="back-button" data-back>← ย้อนกลับ</button>
+    </div>
+  </section>
+  <!-- หน้า 14 -->
+  <section id="page14" class="screen hidden" data-page="14">
+    <div class="story-content">
+      <div class="story-top"><span>IMAGINE CITY</span><span data-page-picker></span></div>
+      <p class="chapter-tag" data-district-name>บทที่ 3 · ย่านของเธอ</p><div class="scene-art chapter-art"><img data-district-art src="images/scenes/art-sketchbook.png" alt="สมุดภาพแห่งตรอกจินตนาการ"></div><h2 data-district-question></h2><div class="choices" data-district-choices></div>
+      <button type="button" class="back-button" data-back>← ย้อนกลับ</button>
+    </div>
+  </section>
+  <!-- หน้า 15 -->
+  <section id="page15" class="screen hidden" data-page="15">
+    <div class="story-content">
+      <div class="story-top"><span>IMAGINE CITY</span><span data-page-picker></span></div>
+      <p class="chapter-tag" data-district-name>บทที่ 3 · ย่านของเธอ</p><div class="scene-art chapter-art"><img data-district-art src="images/scenes/art-sketchbook.png" alt="สมุดภาพแห่งตรอกจินตนาการ"></div><h2 data-district-question></h2><div class="choices" data-district-choices></div>
+      <button type="button" class="back-button" data-back>← ย้อนกลับ</button>
+    </div>
+  </section>
+  <!-- หน้า 16 -->
+  <section id="page16" class="screen hidden" data-page="16">
+    <div class="story-content">
+      <div class="story-top"><span>IMAGINE CITY</span><span data-page-picker></span></div>
+      <p class="chapter-tag">บทที่ 3 · ประตูหินผา</p><div class="scene-art chapter-art"><img src="images/scenes/cliff-gate.png" alt="ประตูหินผา"></div><p>สุดทางของย่านคือประตูหิน ดวงไฟหยุดรอและชวนคุณเลือกทักษะหนึ่งอย่างที่จะพาติดตัวไปช่วยเมือง</p><h2>อยากฝึกทักษะไหนเพื่อช่วยเมือง?</h2><div class="choices"><button type="button" class="choice-button" data-choice="0">คิดกติกาและวางระบบทีละขั้น</button>
+<button type="button" class="choice-button" data-choice="1">จัดองค์ประกอบ สี และตัวอักษร</button>
+<button type="button" class="choice-button" data-choice="2">วาดรูปและสังเกตสิ่งรอบตัว</button>
+<button type="button" class="choice-button" data-choice="3">ทำให้ภาพเคลื่อนไหวและดูมีชีวิต</button>
+<button type="button" class="choice-button" data-choice="4">เล่าเรื่องและประสานงานกับผู้คน</button></div>
+      <button type="button" class="back-button" data-back>← ย้อนกลับ</button>
+    </div>
+  </section>
+  <!-- หน้า 17 -->
+  <section id="page17" class="screen hidden" data-page="17">
+    <div class="story-content">
+      <div class="story-top"><span>IMAGINE CITY</span><span data-page-picker></span></div>
+      <p class="chapter-tag">บทที่ 4</p><h2>เพื่อนร่วมทาง</h2><p>ประตูหินเปิดออก พอถึงลานน้ำพุ คุณได้พบเพื่อนร่วมทางอีกสี่คน</p><div class="scene-art chapter-art"><img src="images/scenes/chapter-4.png" alt="เพื่อนร่วมทาง"></div><button class="main-button" data-next>เดินทางต่อ →</button>
+      <button type="button" class="back-button" data-back>← ย้อนกลับ</button>
+    </div>
+  </section>
+  <!-- หน้า 18 -->
+  <section id="page18" class="screen hidden" data-page="18">
+    <div class="story-content">
+      <div class="story-top"><span>IMAGINE CITY</span><span data-page-picker></span></div>
+      <p class="chapter-tag">บทที่ 4 · พบเพื่อนที่ลานน้ำพุ</p><div class="scene-art chapter-art"><img src="images/scenes/team-map.png" alt="แผนที่ที่เพื่อนร่วมทางใช้วางแผนด้วยกัน"></div><p>นักเดินทางแต่ละคนมีงานที่ยังทำคนเดียวไม่สำเร็จ</p><h2>คุณอยากช่วยทีมแบบไหน?</h2><div class="choices"><button type="button" class="choice-button" data-choice="0">คิดวิธีให้ทีมทำงานด้วยกันสนุกขึ้น</button>
+<button type="button" class="choice-button" data-choice="1">จัดแผนงานให้ทุกคนเข้าใจง่าย</button>
+<button type="button" class="choice-button" data-choice="2">วาดภาพให้ทุกคนเห็นตรงกัน</button>
+<button type="button" class="choice-button" data-choice="3">ทำภาพจำลองให้เห็นว่าแผนจะออกมายังไง</button>
+<button type="button" class="choice-button" data-choice="4">ชวนทุกคนคุยให้กลับมาเดินต่อด้วยกัน</button></div>
+      <button type="button" class="back-button" data-back>← ย้อนกลับ</button>
+    </div>
+  </section>
+  <!-- หน้า 19 -->
+  <section id="page19" class="screen hidden" data-page="19">
+    <div class="story-content">
+      <div class="story-top"><span>IMAGINE CITY</span><span data-page-picker></span></div>
+      <p class="chapter-tag">บทที่ 4 · ทางแยกของทีม</p><div class="scene-art chapter-art"><img src="images/scenes/team-fork.png" alt="ทางแยกของทีม"></div><p>เพื่อนร่วมทางเห็นต่างกันว่าจะเดินไปทางไหน</p><h2>คุณจะทำยังไงให้ทีมไปต่อได้?</h2><div class="choices"><button type="button" class="choice-button" data-choice="0">ลองสำรวจทั้งสองทางแล้วดูผล</button>
+<button type="button" class="choice-button" data-choice="1">ทำตารางให้เห็นข้อดีข้อเสียของแต่ละทาง</button>
+<button type="button" class="choice-button" data-choice="2">วาดแผนที่ให้เห็นว่าทางไหนไปถึงอะไร</button>
+<button type="button" class="choice-button" data-choice="3">ทำภาพจำลองของปลายทางแต่ละด้าน</button>
+<button type="button" class="choice-button" data-choice="4">ฟังทุกคนแล้วหาทางที่ทีมเห็นตรงกัน</button></div>
+      <button type="button" class="back-button" data-back>← ย้อนกลับ</button>
+    </div>
+  </section>
+  <!-- หน้า 20 -->
+  <section id="page20" class="screen hidden" data-page="20">
+    <div class="story-content">
+      <div class="story-top"><span>IMAGINE CITY</span><span data-page-picker></span></div>
+      <p class="chapter-tag">บทที่ 4</p><h2>ทีมพร้อมเดินทางต่อ</h2><p>เมื่อทุกคนตกลงกันได้ แสงไฟจากงานเทศกาลก็เริ่มสว่างขึ้น</p><div class="scene-art chapter-art"><img src="images/scenes/team-fork.png" alt="ทีมพร้อมเดินทางต่อ"></div><button class="main-button" data-next>เดินทางต่อ →</button>
+      <button type="button" class="back-button" data-back>← ย้อนกลับ</button>
+    </div>
+  </section>
+  <!-- หน้า 21 -->
+  <section id="page21" class="screen hidden" data-page="21">
+    <div class="story-content">
+      <div class="story-top"><span>IMAGINE CITY</span><span data-page-picker></span></div>
+      <p class="chapter-tag">บทที่ 5</p><h2>คืนเทศกาล</h2><p>ไฟทั่วเมืองเริ่มติดแล้ว เหลือเพียงเวทีใหญ่ที่กำลังรอคุณอยู่</p><div class="scene-art chapter-art"><img src="images/scenes/chapter-5.png" alt="คืนเทศกาล"></div><button class="main-button" data-next>เดินทางต่อ →</button>
+      <button type="button" class="back-button" data-back>← ย้อนกลับ</button>
+    </div>
+  </section>
+  <!-- หน้า 22 -->
+  <section id="page22" class="screen hidden" data-page="22">
+    <div class="story-content">
+      <div class="story-top"><span>IMAGINE CITY</span><span data-page-picker></span></div>
+      <p class="chapter-tag">บทที่ 5 · ขึ้นเวที</p><div class="scene-art chapter-art"><img src="images/scenes/festival-microphone.png" alt="ไมโครโฟนประดับดาวทองสำหรับการแสดง"></div><p>ชาวเมืองมารวมตัวกันหน้าเวทีเพื่อชมโชว์ของคุณ</p><h2>คุณอยากมอบอะไรให้ Imagine City?</h2><div class="choices"><button type="button" class="choice-button" data-choice="0">เกมที่ทุกคนเล่นพร้อมกันได้</button>
+<button type="button" class="choice-button" data-choice="1">ภาพลักษณ์ใหม่ที่ทำให้เมืองมีเอกลักษณ์</button>
+<button type="button" class="choice-button" data-choice="2">ภาพวาดใหญ่ที่ทั้งเมืองมองเห็น</button>
+<button type="button" class="choice-button" data-choice="3">โชว์ภาพเคลื่อนไหวกับเอฟเฟกต์</button>
+<button type="button" class="choice-button" data-choice="4">การแสดงสดที่ทุกคนมีส่วนร่วม</button></div>
+      <button type="button" class="back-button" data-back>← ย้อนกลับ</button>
+    </div>
+  </section>
+  <!-- หน้า 23 -->
+  <section id="page23" class="screen hidden" data-page="23">
+    <div class="story-content">
+      <div class="story-top"><span>IMAGINE CITY</span><span data-page-picker></span></div>
+      <p class="chapter-tag">บทที่ 5 · คืนเทศกาล</p>
+      <div class="scene-art chapter-art city-reveal-art">
+        <img src="images/scenes/colorful-city.png" alt="เมือง Imagine City ยามค่ำคืน">
+        <span class="city-reveal-sparkles" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>✧</i><i>✦</i></span>
+      </div>
+      <p id="cityRevealPrompt">กดค้างให้แสงดวงสุดท้ายค่อย ๆ คืนสีให้เมือง</p>
+      <div class="city-magic-trigger">
+        <button type="button" id="restoreCityButton" class="main-button" aria-describedby="cityRevealPrompt">กดค้างเพื่อคืนสี ✦</button>
+        <span class="city-magic-burst" aria-hidden="true">
+          <i>✦</i><i>✧</i><i>✦</i><i>✧</i><i>✦</i><i>✧</i><i>✦</i><i>✧</i>
+        </span>
+      </div>
+      <p id="cityRevealMessage" hidden>สีสันกลับมาแล้ว และชาวเมืองหันมามองคุณ</p>
+      <h2 id="cityFinalQuestion" tabindex="-1" hidden>คุณอยากให้ทุกคนจดจำคุณแบบไหน?</h2>
+      <div class="choices" id="cityFinalChoices" hidden><button type="button" class="choice-button" data-choice="0">คนที่สร้างโลกให้ทุกคนได้เล่น</button>
+<button type="button" class="choice-button" data-choice="1">คนที่ทำให้เมืองมีเอกลักษณ์</button>
+<button type="button" class="choice-button" data-choice="2">คนที่สร้างตัวละครที่ทุกคนรัก</button>
+<button type="button" class="choice-button" data-choice="3">คนที่ทำให้เรื่องเหนือจริงมีชีวิตขึ้นมา</button>
+<button type="button" class="choice-button" data-choice="4">คนที่ทำให้ทุกคนมารวมกัน</button></div>
+      <button type="button" class="back-button" data-back>← ย้อนกลับ</button>
+    </div>
+  </section>
+  <!-- หน้า 24 : ประตูสุดท้าย / บัตรผ่านนักเดินทาง -->
+  <section id="page24" class="screen hidden" data-page="24" aria-labelledby="adventurerCardTitle">
+    <div class="story-content traveler-content">
+      <div class="story-top"><span>IMAGINE CITY</span><span data-page-picker></span></div>
+      <div class="passport-heading">
+        <div class="adventurer-card">
+          <div class="adventurer-card-title">
+            <h2 id="adventurerCardTitle">บัตรนักผจญภัย</h2>
+            <span class="adventurer-seal" aria-hidden="true">✦</span>
+          </div>
+          <div class="adventurer-card-body">
+            <div class="adventurer-portrait">
+              <img src="images/story-portal.png" alt="เงานักเดินทางแห่ง Imagine City">
+            </div>
+            <dl class="adventurer-card-entry">
+              <dt>ชื่อบนบัตร</dt>
+              <dd id="adventurerCardName">นักเดินทาง</dd>
+            </dl>
+          </div>
+        </div>
+        <p class="passport-intro">ก่อนจากลา ชาวเมืองมอบบัตรนักผจญภัยให้คุณเป็นที่ระลึก<br>ลงชื่อบนบัตรได้ตามสะดวก แล้วกดเปิดเผยตัวตนเพื่อดูบทบาทของคุณ</p>
+      </div>
+      <form id="travelerForm" class="traveler-form" novalidate>
+        <details class="passport-group" open>
+          <summary>รู้จักนักเดินทาง</summary>
+          <div class="passport-fields">
+            <label>1. อยากใช้ชื่อเล่นอะไรบนบัตร
+          <input name="nickname" type="text" maxlength="60" placeholder="ชื่อเล่น (ไม่บังคับ)" autocomplete="off">
+        </label>
+            <label>2. ตอนนี้เรียนอยู่ระดับไหน
+          <select name="grade"><option value="">เลือกคำตอบ</option><option>ม.4</option><option>ม.5</option><option>ม.6</option><option>ปวช.</option><option>ปวส.</option><option>อื่น ๆ</option></select>
+        </label>
+            <label>3. ตอนนี้เรียนสายอะไร
+          <select name="track"><option value="">เลือกคำตอบ</option><option>ศิลป์-คำนวณ</option><option>ศิลป์-ภาษา</option><option>วิทย์-คณิต</option><option>สายอาชีพ</option><option>อื่น ๆ</option></select>
+        </label>
+            <label>4. ตอนนี้อยู่จังหวัดไหน
+          <input name="province" type="text" maxlength="100" placeholder="จังหวัด (ไม่บังคับ)" autocomplete="off">
+        </label>
+          </div>
+        </details>
+        <details class="passport-group">
+          <summary>งานสร้างสรรค์ที่เคยลอง</summary>
+          <div class="passport-fields">
+            <fieldset><legend>5. เคยลองทำงานสร้างสรรค์แบบไหนบ้าง (เลือกได้หลายข้อ)</legend>
+          <div class="passport-options"><label><input type="checkbox" name="creative" value="วาดรูป">วาดรูป</label><label><input type="checkbox" name="creative" value="ออกแบบ">ออกแบบ</label><label><input type="checkbox" name="creative" value="ตัดต่อวิดีโอ">ตัดต่อวิดีโอ</label><label><input type="checkbox" name="creative" value="ทำเกม">ทำเกม</label><label><input type="checkbox" name="creative" value="จัดกิจกรรม">จัดกิจกรรม</label><label><input type="checkbox" name="creative" value="ถ่ายคอนเทนต์">ถ่ายคอนเทนต์</label><label><input type="checkbox" name="creative" value="ยังไม่เคยเลย">ยังไม่เคยเลย</label></div>
+        </fieldset>
+          </div>
+        </details>
+        <details class="passport-group">
+          <summary>แผนการเรียนต่อ</summary>
+          <div class="passport-fields">
+            <fieldset><legend>6. ตอนนี้วางแผนเรียนต่อถึงขั้นไหนแล้ว</legend>
+          <div class="passport-options"><label><input type="radio" name="decision" value="เพิ่งเริ่มหาข้อมูล">เพิ่งเริ่มหาข้อมูล</label><label><input type="radio" name="decision" value="กำลังเปรียบเทียบหลายที่">กำลังเปรียบเทียบหลายที่</label><label><input type="radio" name="decision" value="ตั้งใจสมัครคณะนี้">ตั้งใจสมัครคณะนี้</label><label><input type="radio" name="decision" value="รอผลสอบที่อื่นก่อน">รอผลสอบที่อื่นก่อน</label></div>
+        </fieldset>
+            <fieldset><legend>7. เวลาเลือกคณะ ให้ความสำคัญกับอะไร (เลือกได้สูงสุด 2 ข้อ)</legend>
+          <div class="passport-options" id="priorityOptions"><label><input type="checkbox" name="priority" value="งานที่ชอบ">งานที่ชอบ</label><label><input type="checkbox" name="priority" value="ทำงานสายไหน">ทำงานสายไหน</label><label><input type="checkbox" name="priority" value="ชื่อเสียงมหาวิทยาลัย">ชื่อเสียงมหาวิทยาลัย</label><label><input type="checkbox" name="priority" value="อาชีพหลังเรียนจบ">อาชีพหลังเรียนจบ</label><label><input type="checkbox" name="priority" value="ผลงานของรุ่นพี่">ผลงานของรุ่นพี่</label><label><input type="checkbox" name="priority" value="การเดินทาง">การเดินทาง</label><label><input type="checkbox" name="priority" value="ความชอบของตัวเอง">ความชอบของตัวเอง</label><label><input type="checkbox" name="priority" value="ผู้ปกครองสนับสนุน">ผู้ปกครองสนับสนุน</label></div>
+          <span id="priorityHint" class="passport-hint" aria-live="polite"></span>
+        </fieldset>
+          </div>
+        </details>
+        <details class="passport-group">
+          <summary>รู้จักคณะและติดตามข่าวสาร</summary>
+          <div class="passport-fields">
+            <fieldset><legend>8. รู้จัก SDM จากช่องทางไหนบ้าง (เลือกได้หลายข้อ)</legend>
+          <div class="passport-options"><label><input type="checkbox" name="discovery" value="Facebook">Facebook</label><label><input type="checkbox" name="discovery" value="Instagram">Instagram</label><label><input type="checkbox" name="discovery" value="TikTok">TikTok</label><label><input type="checkbox" name="discovery" value="เพื่อนหรือรุ่นพี่">เพื่อนหรือรุ่นพี่</label><label><input type="checkbox" name="discovery" value="ครูแนะแนว">ครูแนะแนว</label><label><input type="checkbox" name="discovery" value="งานกิจกรรม">งานกิจกรรม</label><label><input type="checkbox" name="discovery" value="อื่น ๆ">อื่น ๆ</label></div>
+        </fieldset>
+            <label>9. อยากติดตามข่าวของ SDM ผ่านช่องทางไหน
+          <select name="news"><option value="">เลือกคำตอบ</option><option>LINE</option><option>อีเมล</option><option>Facebook</option><option>Instagram</option><option>โทรศัพท์</option></select>
+        </label>
+          </div>
+        </details>
+        <button type="submit" class="main-button">เปิดเผยตัวตน →</button>
+      </form>
+      <button type="button" class="back-button passport-back" data-back>← ย้อนกลับ</button>
+    </div>
+  </section>
+  <!-- หน้า 25 -->
+  <section id="page25" class="screen hidden" data-page="25" aria-labelledby="resultRole">
+    <div class="result-layout">
+      <div class="story-top page-picker-row"><span data-page-picker></span></div>
+      <article class="adventurer-card result-adventurer-card">
+        <header class="adventurer-card-title">
+          <h2>บัตรนักผจญภัย</h2>
+          <span class="adventurer-seal" aria-hidden="true">✦</span>
+        </header>
+        <div class="adventurer-card-body">
+          <div class="adventurer-portrait">
+            <img id="resultPortrait" width="400" height="400" alt="">
+          </div>
+          <div class="result-card-profile">
+            <dl class="adventurer-card-entry">
+              <dt>ชื่อบนบัตร</dt>
+              <dd id="resultTravelerName"></dd>
+            </dl>
+            <h2 id="resultRole"></h2>
+            <div class="result-card-major">
+              <strong id="resultMajorCode"></strong>
+              <span id="resultMajorName"></span>
+            </div>
+            <p class="result-card-summary" id="resultCardSummary"></p>
+            <p class="result-secondary-role" id="resultSecondaryRole" hidden></p>
+          </div>
+        </div>
+        <footer class="result-card-footer">
+          <button id="openRoleDetails" type="button" class="role-details-trigger" aria-haspopup="dialog">
+            อ่านรายละเอียดเพิ่มเติม <span aria-hidden="true">✦</span>
+          </button>
+        </footer>
+      </article>
+      <dialog id="roleDetails" class="role-dialog" aria-labelledby="roleDetailsTitle">
+        <form method="dialog">
+          <button class="role-dialog-close" aria-label="ปิดรายละเอียด" autofocus>×</button>
+        </form>
+        <header class="role-dialog-hero">
+          <div class="role-dialog-heading">
+            <p class="role-dialog-kicker">บันทึกนักผจญภัย</p>
+            <h2 id="roleDetailsTitle"></h2>
+          </div>
+          <div>
+            <p class="role-dialog-traveler" id="roleDetailsTravelerName"></p>
+            <p class="role-dialog-major" id="roleDetailsMajor"></p>
+            <p id="resultDescription"></p>
+          </div>
+          <div class="role-dialog-portrait">
+            <img id="roleDetailsPortrait" width="400" height="400" alt="">
+            <img id="roleDetailsSecondPortrait" width="400" height="400" alt="" hidden>
+          </div>
+        </header>
+        <div class="role-dialog-notes">
+          <section>
+            <h3>สาขาที่น่าลองสำรวจ</h3>
+            <p id="resultStudy"></p>
+          </section>
+          <section>
+            <h3>ตัวอย่างอาชีพ</h3>
+            <ul id="resultCareers" class="identity-careers"></ul>
+          </section>
+          <section>
+            <h3>จุดเด่นในบทบาทนี้</h3>
+            <p id="roleDetailsStrength"></p>
+          </section>
+          <section>
+            <h3>ทักษะที่น่าลองฝึก</h3>
+            <p id="roleDetailsSkills"></p>
+          </section>
+          <section>
+            <h3>โปรเจกต์ที่ลองเริ่มได้</h3>
+            <p id="roleDetailsProject"></p>
+          </section>
+        </div>
+      </dialog>
+      <div class="identity-actions">
+        <a id="newsletterLink" class="main-button identity-cta" hidden>สมัครรับข่าวสาร</a>
+        <button id="newsletterUnavailable" type="button" class="main-button" disabled>สมัครรับข่าวสาร</button>
+        <button id="shareResultButton" type="button" class="main-button">แชร์ผลลัพธ์</button>
+        <p id="shareStatus" role="status" hidden></p>
+        <textarea id="shareText" aria-label="ข้อความสำหรับแชร์ผลลัพธ์" rows="4" readonly hidden></textarea>
+        <button id="restartButton" class="main-button">เริ่มการเดินทางใหม่ ↻</button>
+        <button class="back-button" data-back>← ย้อนกลับ</button>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
